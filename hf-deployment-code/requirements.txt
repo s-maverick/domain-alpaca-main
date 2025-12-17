@@ -1,0 +1,8 @@
+torch
+transformers>=4.38
+peft
+accelerate
+gradio
+bitsandbytes
+sentencepiece
+safetensors

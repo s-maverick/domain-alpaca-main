@@ -1,0 +1,47 @@
+base_model: mistralai/Mistral-7B-Instruct-v0.2
+output_dir: outputs/domain-alpaca-mistral-google-colab
+train_file: data/processed/train.jsonl
+valid_file: data/processed/valid.jsonl
+
+# We are using structured fields
+dataset_format: alpaca  # instruction / input / output
+max_seq_length: 1024
+# packing: true
+
+num_train_epochs: 3
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+
+learning_rate: 2.0e-4
+warmup_ratio: 0.03
+lr_scheduler_type: cosine
+
+logging_steps: 10
+eval_steps: 200
+save_steps: 400
+save_total_limit: 2
+
+report_to: wandb
+run_name: domain-alpaca-mistral-google-distilled
+
+use_4bit: true
+bnb_4bit_compute_dtype: bfloat16
+bnb_4bit_quant_type: nf4
+bnb_4bit_use_double_quant: true
+
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.05
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+bf16: true
+gradient_checkpointing: true
+seed: 42
