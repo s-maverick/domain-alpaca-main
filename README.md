@@ -26,7 +26,7 @@ This project addresses that limitation by:
 ## Repository Structure
 
 ```
-domain-alpaca/
+domain-alpaca-main/main-code
 ├── configs/
 │   └── train_mistral_qlora.yaml
 │
@@ -131,9 +131,9 @@ python scripts/merge_and_split.py
 
 Default mixture ratio:
 
-* 40% Alpaca
-* 40% PubMedQA
-* 20% Synthetic
+* 60% Synthetic
+* 20% Alpaca
+* 20% PubMedQA
 
 Creates:
 
